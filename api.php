@@ -25,7 +25,9 @@ if ($chemin === 'capteurs') {
 }
 
 // GET /capteurs/2 -> un seul capteur
-$id = (int) substr($chemin, strlen('capteurs/'));
+// preg_match accepte seulement "capteurs/" suivi de chiffres (refuse "capteurs/2abc" ou "capteurs/2/x").
+preg_match('#^capteurs/(\d+)$#', $chemin, $m);
+$id = (int) ($m[1] ?? 0);
 foreach ($capteurs as $c) {
     if ($c['id'] === $id) {
         echo json_encode($c);
